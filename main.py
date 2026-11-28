@@ -18,19 +18,20 @@ sma_long = st.slider("Long-Term SMA (days)", min_value=50, max_value=200, value=
 # Fetch and display data
 if st.button("Fetch Data"):
     data = fetch_stock_data(symbol, start_date, end_date)
-    
+
     if data.empty:
         st.error("Failed to fetch data. Please check the symbol and data range.")
+        st.stop()
     else:
         # Add moving averages to the DataFrame
         data[f'SMA_{sma_short}'] = data['Close'].rolling(window=sma_short).mean()
         data[f'SMA_{sma_long}'] = data['Close'].rolling(window=sma_long).mean()
-    
+
     # Display data
     st.write("### Stock Data", data.tail())
-    
-    
+
+
     # Visualize data
     st.write("### Stock Data Chart")
     plot_stock_data(data, symbol)
-    
+
